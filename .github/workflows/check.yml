@@ -1,0 +1,40 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tap this checkout
+        run: |
+          PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+          command -v brew
+          dirname "$(command -v brew)" >> "$GITHUB_PATH"
+          git checkout -B main
+          brew tap AssemblyEngineers/tap "$GITHUB_WORKSPACE"
+      - name: Install and run ae
+        run: |
+          brew install AssemblyEngineers/tap/ae
+          brew test AssemblyEngineers/tap/ae
+          ae --version
+      - name: Install Studio
+        if: runner.os == 'macOS'
+        run: |
+          brew install --cask AssemblyEngineers/tap/assembly-studio
+          codesign --verify --deep --strict "/Applications/Assembly Studio.app"
