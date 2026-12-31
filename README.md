@@ -1,20 +1,44 @@
 # Homebrew tap for Assembly
 
-Install the `ae` command on macOS or Linux:
+[Assembly Engine](https://github.com/AssemblyEngineers/assembly-engine) builds in Minecraft from
+code, and [Assembly Studio](https://github.com/AssemblyEngineers/assembly-studio) is its desktop
+app. This tap installs both with [Homebrew](https://brew.sh).
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/assembly-engine-dark.svg">
+    <img src="images/assembly-engine-light.svg" alt="Assembly Engine" height="56">
+  </picture>
+</p>
+
+The `ae` command, for macOS and Linux:
 
 ```sh
 brew install AssemblyEngineers/tap/ae
 ```
 
-Install Assembly Studio on a Mac with Apple silicon:
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/assembly-studio-dark.svg">
+    <img src="images/assembly-studio-light.svg" alt="Assembly Studio" height="56">
+  </picture>
+</p>
+
+The desktop app, for Macs with Apple silicon. It comes with the engine:
 
 ```sh
 brew install --cask AssemblyEngineers/tap/assembly-studio
 ```
 
-`brew upgrade` brings later releases of both. The guides are at [assemblyengine.org](https://assemblyengine.org).
+## Update
+
+`brew upgrade` brings later releases of both.
 
 If you installed `ae` with `install.sh` before, delete the link `~/.local/bin/ae`, so that your shell finds the one from Homebrew.
+
+## Learn to use them
+
+Start with [your first plan](https://assemblyengine.org/docs/latest/guides/first-plan/) in the terminal, or [open the sample in Studio](https://assemblyengine.org/docs/latest/guides/install-studio/).
 
 ## After a release
 
