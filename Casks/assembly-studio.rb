@@ -2,8 +2,7 @@ cask "assembly-studio" do
   version "0.5.2"
   sha256 "8b11ae86c2ba3b92e3b2ca937c33e97f393270fadf2755f6e904a6e423f5a210"
 
-  url "https://github.com/AssemblyEngineers/assembly-studio/releases/download/studio-#{version}/Assembly-Studio-#{version}-macos-arm64.dmg",
-      verified: "github.com/AssemblyEngineers/assembly-studio/"
+  url "https://github.com/AssemblyEngineers/assembly-studio/releases/download/studio-#{version}/Assembly-Studio-#{version}-macos-arm64.dmg"
   name "Assembly Studio"
   desc "Edit Assembly projects, preview changes in 3D and review plans"
   homepage "https://assemblyengine.org/"
