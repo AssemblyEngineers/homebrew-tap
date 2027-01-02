@@ -1,6 +1,6 @@
 cask "assembly-studio" do
-  version "0.6.0"
-  sha256 "7ad3b245202be39e8a2cba8b9f66e35eabfdbf4a04cb59866b10dae88c5d40ba"
+  version "0.6.1"
+  sha256 "c7edc2bfb2dbd3c6b4a09d85ca2a3ab4b61c04405a93cd563ce9364515877f36"
 
   url "https://github.com/AssemblyEngineers/assembly-studio/releases/download/studio-#{version}/Assembly-Studio-#{version}-macos-arm64.dmg"
   name "Assembly Studio"
